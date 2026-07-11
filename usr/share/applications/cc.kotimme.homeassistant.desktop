@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Home Assistant
+Comment=Home Assistant
+Exec=gtk-launch cc.kotimme.browser-app https://homeassistant.kotimme.cc/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.homeassistant
+StartupNotify=true

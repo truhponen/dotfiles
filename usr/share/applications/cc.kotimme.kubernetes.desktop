@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Kubernetes
+Comment=Kubernetes
+Exec=gtk-launch cc.kotimme.browser-app https://kubernetes.kotimme.cc/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.kubernetes
+StartupNotify=true

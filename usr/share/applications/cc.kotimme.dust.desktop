@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Disk Usage (Dust)
+Comment=TUI App
+Exec=bash -c 'dust -r; read -n 1 -s'
+Terminal=true
+Type=Application
+Icon=cc.kotimme.dust
+StartupNotify=true

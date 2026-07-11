@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Let's Go Further
+Comment=Let's Go Further
+Exec=gtk-launch cc.kotimme.browser-app https://lets-go-further.kotimme.cc/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.lets-go-further
+StartupNotify=true

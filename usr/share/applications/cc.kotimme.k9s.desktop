@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=K9s
+Comment=K9s
+Exec=k9s -n prod
+Terminal=true
+Type=Application
+Icon=cc.kotimme.k9s
+StartupNotify=true

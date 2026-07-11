@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=WhatsApp
+Comment=Web app
+Exec=gtk-launch cc.kotimme.browser-app https://web.whatsapp.com/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.whatsapp
+StartupNotify=true

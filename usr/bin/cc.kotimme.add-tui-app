@@ -1,0 +1,68 @@
+#!/bin/bash
+
+# summary=Create a desktop launcher for a tui app
+
+  set -e
+
+# Set basic folders
+  ICON_DIR="$HOME/.local/share/applications/icons"
+  DESKTOP_DIR="$HOME/.local/share/applications"
+
+# Ask details
+  echo -e "\e[32mLet's create a new tui app you can start with the app launcher.\n\e[0m"
+  APP_NAME=$(gum input --prompt "Name> " --placeholder "My favorite tui app")
+  COMMENT="TUI App"
+  APP_EXEC=$(gum input --prompt "Execution command> " --placeholder "Command line command to launch program")
+
+# Ensure valid execution
+  if [[ -z $APP_NAME || -z $APP_EXEC ]]; then
+    echo "You must set app name and execution command!"
+    exit 1
+  fi
+
+# Make App name lower case and replace spaces witn "-"
+  APP_NAME_LOWER="${APP_NAME,,}"
+  APP_NAME_LOWER="${APP_NAME_LOWER// /-}"
+
+# Ask icon URL or path
+  ICON_REF=$(gum input --prompt "Icon URL or path> " --placeholder "Enter PNG icon URL (see https://dashboardicons.com) or path (~/Download/icon.png)")
+
+# Resolve icon from URL or from a local directory
+  mkdir -p "$ICON_DIR"
+
+  ICON_FILE="$ICON_DIR/cc.kotimme.$APP_NAME_LOWER.png"
+
+  if [[ $ICON_REF =~ ^https?:// ]]; then
+    if ! curl -fsSL -o "$ICON_FILE" "$ICON_REF" || [[ ! -s $ICON_FILE ]]; then
+      echo "Error: Failed to download icon. Exiting."
+      exit 1
+    fi
+  elif [[ $ICON_REF =~ ^/ ]]; then
+    if ! cp "$ICON_REF" "$ICON_FILE"; then
+      echo "Error: Failed to copy icon. Exiting."
+    exit 1
+  fi
+  else
+    ICON_FILE=""
+  fi
+
+# Ask for Sudo - needed for system dirs
+  if ! sudo -v; then
+    echo "Failed to get sudo privileges. Exiting."
+    exit 1
+  fi
+
+# Create application .desktop file
+  DESKTOP_FILE="$DESKTOP_DIR/cc.kotimme.$APP_NAME_LOWER.desktop"
+
+cat >"$DESKTOP_FILE" <<EOF
+[Desktop Entry]
+Version=1.0
+Name=$APP_NAME
+Comment=$COMMENT
+Exec=$APP_EXEC
+Terminal=true
+Type=Application
+Icon=$ICON_FILE
+StartupNotify=true
+EOF

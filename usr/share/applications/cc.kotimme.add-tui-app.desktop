@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Add TUI app
+Comment=Shell script
+Exec=/usr/bin/cc.kotimme.add-tui-app
+Terminal=true
+Type=Application
+Icon=
+StartupNotify=true

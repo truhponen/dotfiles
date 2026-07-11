@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Spotify (web)
+Comment=Web player version of Spotify
+Exec=gtk-launch cc.kotimme.browser-app https://open.spotify.com/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.spotify
+StartupNotify=true

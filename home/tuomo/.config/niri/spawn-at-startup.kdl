@@ -1,0 +1,7 @@
+// Used to open applications in startup background application are managed with systemd
+spawn-sh-at-startup "gtk-launch Alacritty.desktop"
+spawn-sh-at-startup "gtk-launch cc.kotimme.browser-personal.desktop"
+spawn-sh-at-startup "gtk-launch cc.kotimme.browser-work.desktop"
+spawn-sh-at-startup "gtk-launch cc.kotimme.spotify.desktop"
+spawn-sh-at-startup "gtk-launch msedge-faolnafnngnfdaknnbpnkhgohbobgegn-Profile_3.desktop"
+spawn-sh-at-startup "gtk-launch msedge-ompifgpmddkgmclendfeacglnodjjndh-Profile_3.desktop"

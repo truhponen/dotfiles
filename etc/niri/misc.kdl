@@ -1,0 +1,31 @@
+// Based on https://docs.noctalia.dev/v4/getting-started/compositor-settings/niri/
+
+cursor {
+  // xcursor-theme "capitaine-cursors"
+  // xcursor-size 30
+}
+
+debug {
+  // Allows notification actions and window activation from Noctalia.
+  honor-xdg-activation-with-invalid-serial
+}
+
+environment {
+  ELECTRON_OZONE_PLATFORM_HINT "auto"
+  QT_QPA_PLATFORM "wayland"
+  QT_QPA_PLATFORMTHEME "gtk3"
+  // QT_QPA_PLATFORMTHEME_QT6 "gtk3"
+  QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+  XDG_CURRENT_DESKTOP "niri"
+  XDG_SESSION_TYPE "wayland"
+  TERMINAL "alacritty"
+}
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+// Commented out as different screenshot tool is used
+// screenshot-path "~/Pictures/Screenshots/Screenshot.png"

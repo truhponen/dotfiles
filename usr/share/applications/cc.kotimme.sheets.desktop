@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Google Sheets
+Comment=Web App
+Exec=gtk-launch cc.kotimme.browser-app https://docs.google.com/spreadsheets/u/0/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.sheets
+StartupNotify=true

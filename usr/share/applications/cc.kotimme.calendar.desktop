@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Google Calendar
+Comment=Web app
+Exec=gtk-launch cc.kotimme.browser-app https://calendar.google.com/calendar/u/0/r
+Terminal=false
+Type=Application
+Icon=cc.kotimme.calendar
+StartupNotify=true

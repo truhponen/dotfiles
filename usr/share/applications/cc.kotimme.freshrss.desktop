@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=FreshRSS
+Comment=Web app
+Exec=gtk-launch https://freshrss.kotimme.cc/
+Terminal=false
+Type=Application
+Icon=cc.kotimme.freshrss
+StartupNotify=true

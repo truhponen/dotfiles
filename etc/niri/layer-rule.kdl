@@ -1,0 +1,5 @@
+// Based on https://docs.noctalia.dev/v4/getting-started/compositor-settings/niri/
+layer-rule {
+  match namespace="^noctalia-overview*"
+  place-within-backdrop true
+}

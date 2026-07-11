@@ -1,0 +1,4 @@
+workspace "Daily"
+workspace "Browser"
+workspace "Terminal"
+workspace "Work"

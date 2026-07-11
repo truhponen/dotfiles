@@ -1,0 +1,130 @@
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://yalter.github.io/niri/Configuration:-Window-Rules
+
+// Inactive windows
+window-rule {
+    match is-active=false
+    opacity 0.8
+}
+
+// Application are started with "autostart"-folder
+window-rule {
+  match app-id="microsoft-edge" title="Personal" at-startup=true
+  open-on-workspace "Browser"
+}
+
+window-rule {
+  match app-id="microsoft-edge" title="Work" at-startup=true
+  open-on-workspace "Work"
+}
+
+window-rule {
+  match app-id="msedge.*Personal" at-startup=true
+  open-on-workspace "Daily"
+}
+
+window-rule {
+  match app-id="msedge.*Profile_3" at-startup=true
+  open-on-workspace "Work"
+}
+
+window-rule {
+match title="Spotify" at-startup=true
+open-on-workspace "Daily"
+}
+
+window-rule {
+  match app-id="Alacritty" at-startup=true
+  open-on-workspace "Terminal"
+}
+
+window-rule {
+  match app-id="org.gnome.Calculator"
+  default-column-width { proportion 0.33333; }
+}
+
+// Teams screen sharing window
+window-rule {
+  match title="is sharing your screen."
+  default-floating-position x=0 y=10 relative-to="bottom"
+  open-focused false
+}
+
+//Teams notifications
+window-rule {
+  match title="^$"
+  open-floating true
+  default-floating-position x=30 y=30 relative-to="top-right"
+  open-focused false
+  opacity 1.0
+  border {
+    on
+    width 1
+  }
+}
+
+window-rule {
+    match app-id=r#"^org\.gnome\."#
+    draw-border-with-background false
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    match app-id="Alacritty"
+    match app-id="zen"
+    match app-id="com.mitchellh.ghostty"
+    match app-id="kitty"
+    draw-border-with-background false
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+// Open Quckshell windows as floating by default
+window-rule {
+    match app-id=r#"org.quickshell$"#
+    match app-id="qt-sudo"
+    open-floating true
+}
+
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// Block out two password managers from screen capture.
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    block-out-from "screen-capture"
+
+    // Use this instead if you want them visible on third-party screenshot tools.
+    // block-out-from "screencast"
+}
+
+// Based on https://docs.noctalia.dev/v4/getting-started/compositor-settings/niri/
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+

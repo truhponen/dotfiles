@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=HS
+Comment=Web app
+Exec=gtk-launch cc.kotimme.browser-app https://hs.fi
+Terminal=false
+Type=Application
+Icon=cc.kotimme.hs
+StartupNotify=true

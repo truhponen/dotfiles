@@ -1,0 +1,183 @@
+binds {
+
+    // Power and Keybinds
+
+    Mod+Alt+K hotkey-overlay-title="Keybinds list" { spawn-sh "dms ipc call keybinds open niri"; }
+
+    Mod+Delete     hotkey-overlay-title="Power menu" { spawn-sh "dms ipc call powermenu toggle"; }
+
+    Mod+Alt+Delete hotkey-overlay-title="Quit Niri"  { quit; }
+ 
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+
+
+    // Launch programs (Mod+Alt+)
+
+    Mod+Alt+Space    hotkey-overlay-title="Program menu"          { spawn-sh "dms ipc call spotlight toggle"; }
+    Mod+Alt+B        hotkey-overlay-title="Browser: Personal"     { spawn-sh "gtk-launch cc.kotimme.browser-personal.desktop"; }
+    Mod+Alt+C        hotkey-overlay-title="Clipboard Manager"     { spawn-sh "dms ipc call clipboard toggle"; }
+    Mod+Alt+W        hotkey-overlay-title="Browser: Work"         { spawn-sh "gtk-launch cc.kotimme.browser-work.desktop"; }
+    Mod+Alt+F        hotkey-overlay-title="Files"                 { spawn-sh "gtk-launch org.gnome.Nautilus.desktop"; }
+    Mod+Alt+N        hotkey-overlay-title="Notification"          { spawn-sh "dms ipc call notifications toggle"; }
+    Mod+Alt+S        hotkey-overlay-title="System monitor: Btop"  { spawn-sh "gtk-launch btop.desktop"; }
+    Mod+Alt+T        hotkey-overlay-title="Terminal: Alacritty"   { spawn-sh "gtk-launch Alacritty.desktop"; }
+
+    XF86_ScreenSaver hotkey-overlay-title="Lock Screen"           { spawn-sh "dms ipc call lock lock"; }
+
+    // Screenshots
+    Print            hotkey-overlay-title="Screenshot: Area"      { spawn-sh "grim -t ppm -g \"$(slurp -d)\" - | satty --filename -"; } // Select area (d = dimensions)
+    Ctrl+Print       hotkey-overlay-title="Screenshot: Monitor"   { spawn-sh "grim -t ppm -g \"$(slurp -o)\" - | satty --filename -"; } // Select monitor (o = output)
+
+    // Calculator
+    XF86Calculator   hotkey-overlay-title="Calculator"            { spawn-sh "gtk-launch org.gnome.Calculator.desktop"; }
+
+
+
+    // Audio control
+
+    XF86AudioRaiseVolume allow-when-locked=true hotkey-overlay-title="Audio: Volume +"  { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ +5%"; }
+    XF86AudioLowerVolume allow-when-locked=true hotkey-overlay-title="Audio: Volume -"  { spawn-sh "pactl set-sink-volume @DEFAULT_SINK@ -5%"; }
+    XF86AudioMute allow-when-locked=true        hotkey-overlay-title="Audio: Mute"      { spawn-sh "pactl set-sink-mute @DEFAULT_SINK@ toggle"; }
+
+    // Mic Mute - pactl doesn't trigger animation
+    // XF86AudioMicMute allow-when-locked=true     hotkey-overlay-title="Audio: Mic Mute"  { spawn-sh "pactl set-source-mute @DEFAULT_SOURCE@ toggle"; }
+    // XF86AudioMicMute allow-when-locked=true     hotkey-overlay-title="Audio: Mic Mute"  { spawn-sh "qs -c noctalia-shell ipc call volume muteInput"; }
+    XF86AudioMicMute allow-when-locked=true     hotkey-overlay-title="Audio: Mic Mute"  { spawn-sh "dms ipc call audio micmute"; }
+
+
+
+    // Player control
+    XF86AudioPlay   allow-when-locked=true hotkey-overlay-title="Player: Play/pause" { spawn-sh "playerctl play-pause"; }
+    XF86AudioPause  allow-when-locked=true hotkey-overlay-title="Player: Play/pause" { spawn-sh "playerctl play-pause"; }
+    XF86AudioPrev   allow-when-locked=true hotkey-overlay-title="Player: Previous"   { spawn-sh "playerctl previous"; }
+    XF86AudioNext   allow-when-locked=true hotkey-overlay-title="Player: Next"       { spawn-sh "playerctl next"; }
+
+
+    // Brightness - Buttons work but not actually affect external monitor
+
+    XF86MonBrightnessUp   allow-when-locked=true  hotkey-overlay-title="Brightness: Up"   { spawn-sh "brightnessctl --class=backlight set +5%"; }
+    XF86MonBrightnessDown allow-when-locked=true  hotkey-overlay-title="Brightness: Down" { spawn-sh "brightnessctl --class=backlight set 5%-"; }
+
+
+ // Overview
+    Mod+O repeat=false                        { toggle-overview; }
+    Mod+Return repeat=false                   { toggle-overview; }
+
+ // Windows and columns
+    Mod+Q repeat=false                        { close-window; }
+
+ // Floating window
+    Mod+V                                     { toggle-window-floating; }
+    Mod+Shift+V                               { switch-focus-between-floating-and-tiling; }
+
+ // Center column
+    Mod+C                                     { center-column; }
+    Mod+Ctrl+C                                { center-visible-columns; }
+
+ // Tabbed column
+    Mod+W                                     { toggle-column-tabbed-display; }
+
+ // Adjust Column width
+    Mod+S                                     { switch-preset-column-width; }
+    Mod+A                                     { set-column-width "-10%"; }
+    Mod+D                                     { set-column-width "+10%"; }
+
+ // Maximize column
+    Mod+X                                     { maximize-column; }
+    Mod+Shift+X                               { fullscreen-window; }
+    Mod+Ctrl+X                                { expand-column-to-available-width; }
+    
+ // Adjust window height
+    Mod+R                                     { switch-preset-window-height; }
+    Mod+E                                     { set-window-height "-10%"; }
+    Mod+T                                     { set-window-height "+10%"; }
+    Mod+F                                     { reset-window-height; }
+
+ // Focus - horizontal
+    Mod+Home                                  { focus-column-first; }
+    Mod+End                                   { focus-column-last; }
+    Mod+Left                                  { focus-column-left; }
+    Mod+H                                     { focus-column-left; }
+    Mod+Right                                 { focus-column-right; }
+    Mod+L                                     { focus-column-right; }
+    Mod+Shift+WheelScrollDown                 { focus-column-right; }
+    Mod+WheelScrollRight                      { focus-column-right; }
+    Mod+Shift+WheelScrollUp                   { focus-column-left; }
+    Mod+WheelScrollLeft                       { focus-column-left; }
+
+ // Focus - vertical
+    Mod+Down                                  { focus-window-or-workspace-down; }
+    Mod+J                                     { focus-window-or-workspace-down; }
+    Mod+Up                                    { focus-window-or-workspace-up; }
+    Mod+K                                     { focus-window-or-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150       { focus-workspace-down; }
+    Mod+WheelScrollUp   cooldown-ms=150       { focus-workspace-up; }   
+
+ // Focus - workspace number
+    Mod+1                                     { focus-workspace 1; }
+    Mod+2                                     { focus-workspace 2; }
+    Mod+3                                     { focus-workspace 3; }
+    Mod+4                                     { focus-workspace 4; }
+    Mod+5                                     { focus-workspace 5; }
+    Mod+6                                     { focus-workspace 6; }
+    Mod+7                                     { focus-workspace 7; }
+    Mod+8                                     { focus-workspace 8; }
+    Mod+9                                     { focus-workspace 9; }
+
+ // Move windows and columns - horizontal
+    Mod+Ctrl+Home                             { move-column-to-first; }
+    Mod+Ctrl+End                              { move-column-to-last; }
+    Mod+Ctrl+Left                             { move-column-left; }
+    Mod+Ctrl+H                                { move-column-left; }
+    Mod+Ctrl+Right                            { move-column-right; }
+    Mod+Ctrl+L                                { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollDown            { move-column-right; }
+    Mod+Ctrl+WheelScrollRight                 { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp              { move-column-left; }
+    Mod+Ctrl+WheelScrollLeft                  { move-column-left; }
+    Mod+Ctrl+Alt+Left                         { consume-or-expel-window-left; }
+    Mod+Ctrl+Alt+Right                        { consume-or-expel-window-right; }
+
+ // Move windows and columns - vertical
+    Mod+Ctrl+Down                             { move-column-to-workspace-down; }
+    Mod+Ctrl+J                                { move-column-to-workspace-down; }
+    Mod+Ctrl+Up                               { move-column-to-workspace-up; }
+    Mod+Ctrl+K                                { move-column-to-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150  { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150  { move-column-to-workspace-up; }
+    Mod+Ctrl+Alt+Down                         { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+Alt+Up                           { move-window-up-or-to-workspace-up; }
+
+ // Move - workspace number
+    Mod+Ctrl+1                                { move-column-to-workspace 1; }
+    Mod+Ctrl+2                                { move-column-to-workspace 2; }
+    Mod+Ctrl+3                                { move-column-to-workspace 3; }
+    Mod+Ctrl+4                                { move-column-to-workspace 4; }
+    Mod+Ctrl+5                                { move-column-to-workspace 5; }
+    Mod+Ctrl+6                                { move-column-to-workspace 6; }
+    Mod+Ctrl+7                                { move-column-to-workspace 7; }
+    Mod+Ctrl+8                                { move-column-to-workspace 8; }
+    Mod+Ctrl+9                                { move-column-to-workspace 9; }
+    
+ // Monitors
+    Mod+Shift+P                               { power-off-monitors; }
+
+    Mod+Shift+Left                            { focus-monitor-left; }
+    Mod+Shift+Down                            { focus-monitor-down; }
+    Mod+Shift+Up                              { focus-monitor-up; }
+    Mod+Shift+Right                           { focus-monitor-right; }
+    Mod+Shift+H                               { focus-monitor-left; }
+    Mod+Shift+J                               { focus-monitor-down; }
+    Mod+Shift+K                               { focus-monitor-up; }
+    Mod+Shift+L                               { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left                       { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down                       { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up                         { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right                      { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H                          { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J                          { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K                          { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L                          { move-column-to-monitor-right; }
+} 

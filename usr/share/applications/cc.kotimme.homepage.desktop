@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Kotimme
+Comment=Kotimme
+Exec=gtk-launch cc.kotimme.browser-app https://homepage.kotimme.cc
+Terminal=false
+Type=Application
+Icon=cc.kotimme.homepage
+StartupNotify=true

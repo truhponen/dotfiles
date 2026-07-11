@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Usage: ./create-symbolic-links.sh /path/to/target/folder
+#
+# Loops through all files in the current directory and creates a
+# symbolic link for each one inside the target folder, keeping the
+# same filename.
+
+if [[ $# -ne 1 ]]; then
+    echo "Usage: $0 <target-folder>" >&2
+    exit 1
+fi
+
+target_dir="$1"
+
+if [[ ! -d "$target_dir" ]]; then
+    echo "Error: target folder '$target_dir' does not exist." >&2
+    exit 1
+fi
+
+# Resolve to an absolute path so links work regardless of where they're created from
+target_dir="$(cd "$target_dir" && pwd)"
+source_dir="$(pwd)"
+
+shopt -s nullglob
+
+for file in "$source_dir"/*; do
+    if [[ -f "$file" ]]; then
+        filename="$(basename "$file")"
+        link_path="$target_dir/$filename"
+
+        if [[ -e "$link_path" || -L "$link_path" ]]; then
+            echo "Skipping '$filename': already exists in target folder."
+            continue
+        fi
+
+        ln -s "$file" "$link_path"
+        echo "Linked: $filename -> $link_path"
+    fi
+done
+
+echo "Done."

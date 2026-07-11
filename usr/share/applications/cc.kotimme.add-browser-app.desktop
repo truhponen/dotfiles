@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Add Browser app
+Comment=Add Browser app
+Exec=/usr/bin/cc.kotimme.add-browser-app
+Terminal=true
+Type=Application
+Icon=
+StartupNotify=true

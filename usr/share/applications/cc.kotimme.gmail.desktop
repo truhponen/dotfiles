@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Gmail
+Comment=Gmail
+Exec=gtk-launch cc.kotimme.browser-app https://mail.google.com
+Terminal=false
+Type=Application
+Icon=cc.kotimme.gmail
+StartupNotify=true
