@@ -7,19 +7,22 @@ set -euo pipefail
 # symbolic link for each one inside the target folder, keeping the
 # same filename.
 
+# Validate that there is only one argument
 if [[ $# -ne 1 ]]; then
-    echo "Usage: $0 <target-folder>" >&2
+    echo "You have to give target folder where links are created" >&2
     exit 1
 fi
 
+# Set first argument as target_dir
 target_dir="$1"
 
+# Check if target_direxists and is a folder
 if [[ ! -d "$target_dir" ]]; then
     echo "Error: target folder '$target_dir' does not exist." >&2
     exit 1
 fi
 
-# Resolve to an absolute path so links work regardless of where they're created from
+# Resolve to an absolute path for target_dir and source_dir (current dir)
 target_dir="$(cd "$target_dir" && pwd)"
 source_dir="$(pwd)"
 
